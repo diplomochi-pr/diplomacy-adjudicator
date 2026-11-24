@@ -1,0 +1,15 @@
+# アカウント ID・ルート・本番の URL は書かない（デプロイする人のログイン中のアカウントが使われる）。
+# 公開の URL は付けない。呼び出し側とは Service Binding でつなぐ。
+name = "diplomacy-adjudicator"
+main = "src/entry.py"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["python_workers"]
+workers_dev = false
+preview_urls = false
+
+[vars]
+# 公開したソースの場所（返事の source.url に入る）。空なら null を返す。
+SOURCE_URL = "https://github.com/diplomochi-pr/diplomacy-adjudicator"
+
+[observability]
+enabled = true

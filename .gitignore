@@ -1,0 +1,17 @@
+# 手元の環境・作ったもの
+.venv/
+.venv-workers/
+python_modules/
+.wrangler/
+__pycache__/
+wheels/
+build/
+# 手元のパスが入ることがあるため、ロックファイルは入れない
+uv.lock
+pylock.toml
+# 試験のデータ・報告（試合の記録から作ったものは、このフォルダに置かない）
+*.jsonl
+board*.json
+report*.json
+.dev.vars
+agpl-3.0.txt

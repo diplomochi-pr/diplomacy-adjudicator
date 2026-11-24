@@ -1,0 +1,30 @@
+[project]
+name = "diplomacy-adjudicator"
+version = "1.0.0"
+description = "Stateless Diplomacy adjudicator on Cloudflare Workers (diplomacy 1.1.2)"
+authors = [{ name = "the diplomacy-adjudicator contributors" }]
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.12"
+dependencies = [
+    "diplomacy==1.1.2",
+    # 下の3つは diplomacy が頼る依存。代役に差し替えるため、ここにも書く
+    # （uv の [tool.uv.sources] は、ここに直接書いたものにしか効かないため）
+    "tornado",
+    "bcrypt",
+    "ujson",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+]
+
+[tool.uv.sources]
+# wheels/ は tools/build_wheels.py で作る（リポジトリには入れない）
+# diplomacy 1.1.2 は配布元に wheel がないため、配布物（sdist）から同じ版を組み立てる（中身は無改変）
+diplomacy = { path = "wheels/diplomacy-1.1.2-py3-none-any.whl" }
+# 次の3つは代役。diplomacy のネット対戦用の部品が読み込むだけで、裁定では使わない
+tornado = { path = "wheels/tornado-6.6.1+stub-py3-none-any.whl" }
+bcrypt = { path = "wheels/bcrypt-5.0.0+stub-py3-none-any.whl" }
+ujson = { path = "wheels/ujson-6.1.0+stub-py3-none-any.whl" }
