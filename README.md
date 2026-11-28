@@ -49,7 +49,7 @@ uv run pywrangler deploy                                       # デプロイ
 ```
 POST /adjudicate
 {"v": 1}
-→ 200 {"v":1,"engine":"diplomacy 1.1.2","adjudicator_version":"1.0.0",
+→ 200 {"v":1,"engine":"diplomacy 1.1.2","adjudicator_version":"1.0.1",
        "next_state":{"phase":"S1901M",...},"next_info":{...},"game_done":false,
        "source":{"url":null,"license":"AGPL-3.0-or-later"}}
 ```

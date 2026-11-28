@@ -15,7 +15,7 @@ import re
 import time
 
 API_VERSION = 1
-ADJUDICATOR_VERSION = "1.0.0"
+ADJUDICATOR_VERSION = "1.0.1"
 ENGINE_NAME = "diplomacy 1.1.2"
 LICENSE = "AGPL-3.0-or-later"
 MAX_BODY_BYTES = 256 * 1024
@@ -226,6 +226,12 @@ def rebuild(Game, state):
     st["civil_disorder"] = {
         p: type(fresh_cd.get(p, 0))(p in state["civil_disorder"]) for p in powers}
     game.set_state(st)
+    # 退却のフェイズでは、押し出された軍の控え（game.dislodged）も戻す。
+    # set_state はこれを戻さないが、エンジンは退却の処理の最後に、この控えに残った軍
+    # （退却しなかった軍）の結果へ "disband" を書く。控えの値（攻めてきた側の場所）は
+    # 移動のフェイズでしか使われないので、None にする。
+    if state["phase"].endswith("R"):
+        game.dislodged = {u: None for p in powers for u in state["dislodged"].get(p, {})}
     return game
 
 
