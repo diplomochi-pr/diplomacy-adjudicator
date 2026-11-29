@@ -13,3 +13,8 @@ SOURCE_URL = "https://github.com/diplomochi-pr/diplomacy-adjudicator"
 
 [observability]
 enabled = true
+
+[observability.logs]
+# 呼び出しの記録（要求・返事などの情報）は残さない。
+# コードが出すのは、エラーの種類だけ（受け取った値は出さない）。
+invocation_logs = false
